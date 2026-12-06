@@ -11,6 +11,8 @@ ENTRY = "$44,600. Bitcoin bounced off $42,877 support and year-end spot-ETF infl
 
 
 def main():
+    # Competition gate: the entry must be 1-280 characters.
+    assert 1 <= len(ENTRY) <= 280, f"entry length out of gate: {len(ENTRY)}"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(ENTRY)
